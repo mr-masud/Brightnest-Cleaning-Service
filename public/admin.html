@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BrightNest Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="logo" href="/">BrightNest</a>
+        <div class="nav-links">
+          <a href="/">Back to site</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="section">
+      <div class="section-title">
+        <p class="eyebrow">Admin</p>
+        <h2>Dashboard</h2>
+      </div>
+
+      <section class="admin-auth" id="admin-auth">
+        <form id="admin-login" class="booking-form">
+          <div class="form-row">
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" required />
+            </label>
+          </div>
+          <button class="primary" type="submit">Sign in</button>
+          <p class="muted small" id="admin-login-message"></p>
+        </form>
+      </section>
+
+      <section class="admin-panel" id="admin-panel" hidden>
+        <div class="admin-actions">
+          <div>
+            <h3>Bookings</h3>
+            <p class="muted">Manage all customer requests.</p>
+          </div>
+          <button class="ghost" id="admin-logout">Log out</button>
+        </div>
+        <div class="admin-actions">
+          <div class="admin-filter">
+            <label>
+              Status
+              <select id="admin-status-filter">
+                <option value="all">All</option>
+                <option value="new">New</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="canceled">Canceled</option>
+              </select>
+            </label>
+            <label>
+              Search
+              <input id="admin-search" type="search" placeholder="Name, email, service..." />
+            </label>
+          </div>
+          <div class="admin-buttons">
+            <button class="ghost" id="admin-export">Export CSV</button>
+          </div>
+        </div>
+        <div class="admin-table">
+          <div class="admin-row admin-head">
+            <span>Client</span>
+            <span>Service</span>
+            <span>Schedule</span>
+            <span>Status</span>
+            <span>Actions</span>
+          </div>
+          <div id="admin-rows" class="admin-body"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="admin-actions">
+          <div>
+            <h3>Gallery uploads</h3>
+            <p class="muted">Add photos to the public gallery.</p>
+          </div>
+        </div>
+        <form id="gallery-form" class="booking-form">
+          <div class="form-row">
+            <label>
+              Image
+              <input type="file" name="image" accept="image/*" required />
+            </label>
+            <label>
+              Caption
+              <input type="text" name="caption" placeholder="Living room refresh" />
+            </label>
+          </div>
+          <button class="primary" type="submit">Upload</button>
+          <p class="muted small" id="gallery-message"></p>
+        </form>
+
+        <div class="gallery-grid" id="admin-gallery"></div>
+      </section>
+    </main>
+
+    <div class="modal" id="details-modal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" data-close-details>&times;</button>
+        <h3>Booking details</h3>
+        <div id="details-body"></div>
+      </div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
